@@ -99,6 +99,23 @@ Vite exposes `VITE_*` values to browser code. A browser Maps key is therefore vi
 
 > **Historical credential warning:** an older public commit contained a Google Maps key. The repository owner must revoke or rotate that historical key separately in Google Cloud. Removing it from the current tree does not invalidate a previously exposed credential, and this repository intentionally does not rewrite Git history.
 
+## Continuous integration
+
+The [GitHub Actions workflow](.github/workflows/frontend-ci.yml) runs on every
+pull request and push to `main`. It uses **Node.js 24**, consistent with the
+declared engine range, and executes:
+
+```bash
+npm ci
+npm run test:run
+npm run build
+```
+
+The Vitest suite uses jsdom and test setup under `src/test/`. The build
+and tests do **not** require a running REST backend, a real session cookie,
+or a Google Maps key. Live backend integration, administrative authorization,
+and any historical exposed browser key must be verified or rotated separately.
+
 ## Available Commands
 
 | Command | Description |
