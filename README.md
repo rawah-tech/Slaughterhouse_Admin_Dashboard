@@ -268,7 +268,7 @@ Arabic navigation, forms, tables, alerts, and administration workflows are retai
 - Cookie/session requests use `withCredentials`; the backend must configure CORS, cookies, CSRF defenses, authentication, and authorization correctly.
 - API errors are normalized so a missing response, timeout, or unexpected payload does not cause a second frontend exception.
 - Browser-side validation improves feedback but never replaces backend validation.
-- The historical Maps key must be rotated or revoked even though no real key is present in the current source.
+- The historical Maps key must be restricted or disabled in Google Cloud; removing it from code does not revoke it. See [SECURITY.md](SECURITY.md) for verified exposure, owner steps, and the new secret-scanning guard.
 - No third-party Themesberg Google Tag Manager or Google Analytics code remains in the HTML entry point.
 
 ## Known Limitations
